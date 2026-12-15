@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Dhinakar | 19.12.2026</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --gold:#e8c77d;
+  --light:#fff1cb;
+  --bg:#07080e;
+}
+
+body{
+  background:var(--bg);
+  color:white;
+  font-family:Georgia,serif;
+  overflow:hidden;
+}
+
+.scene{
+  display:none;
+  min-height:100vh;
+  width:100%;
+  position:relative;
+  overflow:hidden;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:28px;
+  isolation:isolate;
+}
+
+.scene.active{
+  display:flex;
+  animation:appear 1.2s ease both;
+}
+
+@keyframes appear{
+  from{opacity:0;filter:blur(12px);transform:scale(1.04)}
+  to{opacity:1;filter:blur(0);transform:scale(1)}
+}
+
+/* PARIS NIGHT BACKGROUND */
+
+.scene{
+  background:
+    radial-gradient(ellipse at 50% 65%,#47321d55,transparent 55%),
+    linear-gradient(180deg,#050711 0%,#11101b 55%,#050509 100%);
+}
+
+.stars{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%,#fff,transparent),
+    radial-gradient(2px 2px at 30% 70%,#e9cf91,transparent),
+    radial-gradient(1px 1px at 75% 15%,#fff,transparent),
+    radial-gradient(2px 2px at 90% 55%,#fff,transparent),
+    radial-gradient(1px 1px at 55% 35%,#fff,transparent);
+  background-size:180px 180px;
+  animation:starMove 30s linear infinite;
+}
+
+@keyframes starMove{
+  to{background-position:180px 180px}
+}
+
+.eiffel{
+  position:absolute;
+  bottom:-5px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(95vw,570px);
+  height:75vh;
+  z-index:-1;
+  opacity:.28;
+  pointer-events:none;
+}
+
+.eiffel svg{
+  width:100%;
+  height:100%;
+}
+
+.city-glow{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:20%;
+  background:linear-gradient(transparent,#d69b3b18);
+  z-index:-1;
+}
+
+/* FLOATING PARTICLES */
+
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:30;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.float{
+  position:absolute;
+  bottom:-60px;
+  animation:floatUp linear infinite;
+  opacity:0;
+  filter:drop-shadow(0 0 8px #d8b56a);
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0) scale(.7);opacity:0}
+  15%{opacity:.8}
+  85%{opacity:.8}
+  100%{transform:translateY(-115vh) rotate(300deg) scale(1.3);opacity:0}
+}
+
+/* TEXT */
+
+.eyebrow{
+  font:11px Arial,sans-serif;
+  letter-spacing:6px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:25px;
+}
+
+.heading{
+  font-size:clamp(38px,8vw,78px);
+  line-height:1.2;
+  font-weight:normal;
+  color:var(--light);
+  text-shadow:0 0 30px #d5a94d55;
+  margin:15px 0;
+}
+
+.sub{
+  max-width:650px;
+  color:#d2c9bb;
+  font-size:clamp(15px,3vw,19px);
+  line-height:1.9;
+}
+
+.gold{
+  color:var(--gold);
+  text-shadow:0 0 25px #e5b95b80;
+}
+
+.date{
+  color:var(--gold);
+  font:13px Arial,sans-serif;
+  letter-spacing:7px;
+  margin-top:28px;
+}
+
+/* BUTTON */
+
+button{
+  margin-top:32px;
+  padding:16px 30px;
+  background:linear-gradient(110deg,#9e702f,#f5dda0,#a77734);
+  color:#100d08;
+  border:1px solid #f5dca0;
+  font-weight:bold;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.4s;
+  position:relative;
+  z-index:35;
+}
+
+button:hover{
+  transform:translateY(-5px) scale(1.04);
+  box-shadow:0 0 35px #e7bc6877;
+}
+
+/* D LOGO ANIMATION */
+
+.logo-area{
+  width:250px;
+  height:250px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  margin:20px 0;
+}
+
+.d-letter{
+  font-family:Arial,sans-serif;
+  font-size:175px;
+  font-weight:200;
+  font-style:italic;
+  background:linear-gradient(130deg,#fff8db,#b88639,#fff2bd,#8d5d25);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 25px #d9ae5d);
+  animation:dChange 12s infinite;
+}
+
+@keyframes dChange{
+  0%,15%{
+    font-family:Georgia,serif;
+    font-style:italic;
+    filter:drop-shadow(0 0 25px #d9ae5d);
+    transform:rotateY(0deg) scale(1);
+  }
+  20%,35%{
+    font-family:Arial,sans-serif;
+    font-style:normal;
+    filter:drop-shadow(0 0 35px #fff);
+    transform:rotateY(180deg) scale(1.1);
+  }
+  40%,55%{
+    font-family:Georgia,serif;
+    font-weight:bold;
+    filter:drop-shadow(0 0 35px #b88aff);
+    transform:rotateY(360deg) scale(.95);
+  }
+  60%,75%{
+    font-family:Arial,sans-serif;
+    font-weight:100;
+    filter:drop-shadow(0 0 30px #75d9ff);
+    transform:rotateY(540deg) scale(1.1);
+  }
+  80%,100%{
+    font-family:Georgia,serif;
+    font-weight:bold;
+    filter:drop-shadow(0 0 40px #e9c66f);
+    transform:rotateY(720deg) scale(1);
+  }
+}
+
+.logo-ring{
+  position:absolute;
+  inset:5px;
+  border:1px solid #d9b76c;
+  border-radius:50%;
+  animation:spin 15s linear infinite;
+  box-shadow:0 0 35px #d4ac5b40;
+}
+
+.logo-ring:before{
+  content:"";
+  position:absolute;
+  inset:-15px;
+  border:1px dashed #d9b76c80;
+  border-radius:50%;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* COUNTDOWN */
+
+.countdown{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:28px 0;
+}
+
+.time-box{
+  border:1px solid #d5b36e80;
+  background:#ffffff0a;
+  min-width:75px;
+  padding:17px 12px;
+  backdrop-filter:blur(10px);
+}
+
+.time-box strong{
+  display:block;
+  color:var(--gold);
+  font:28px Arial,sans-serif;
+}
+
+.time-box span{
+  display:block;
+  color:#c8bdab;
+  font:10px Arial,sans-serif;
+  letter-spacing:2px;
+  margin-top:8px;
+}
+
+/* BIRTHDAY */
+
+.birthday{
+  font-size:clamp(38px,9vw,88px);
+  background:linear-gradient(110deg,#fff4cf,#d9a94f,#fff5d5);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:birthdayReveal 2s ease both;
+}
+
+@keyframes birthdayReveal{
+  from{opacity:0;transform:scale(.5);filter:blur(15px)}
+  to{opacity:1;transform:scale(1);filter:blur(0)}
+}
+
+/* FRIENDSHIP */
+
+.quote-box{
+  max-width:760px;
+  padding:35px 25px;
+  border-top:1px solid #d2ad66;
+  border-bottom:1px solid #d2ad66;
+  background:#ffffff08;
+  backdrop-filter:blur(8px);
+  margin:20px 0;
+}
+
+.quote{
+  font-size:clamp(25px,5vw,45px);
+  color:#f5e4bf;
+  font-style:italic;
+  line-height:1.5;
+}
+
+.quote-text{
+  color:#d2c9bb;
+  line-height:2;
+  margin-top:22px;
+}
+
+/* LETTER */
+
+.envelope{
+  font-size:90px;
+  cursor:pointer;
+  animation:envelopeFloat 2s ease-in-out infinite alternate;
+}
+
+@keyframes envelopeFloat{
+  to{transform:translateY(-12px) rotate(5deg)}
+}
+
+.letter{
+  display:none;
+  max-width:620px;
+  padding:30px;
+  margin-top:20px;
+  background:#15131b;
+  border:1px solid var(--gold);
+  line-height:2;
+  color:#e8dfd0;
+  box-shadow:0 0 50px #d2a34b20;
+}
+
+.letter.show{display:block;animation:appear 1s ease}
+
+/* GIFT BOX */
+
+.gift-wrap{
+  position:relative;
+  width:190px;
+  height:190px;
+  margin:40px auto 20px;
+  cursor:pointer;
+  perspective:700px;
+}
+
+.gift{
+  position:absolute;
+  bottom:0;
+  left:10px;
+  width:170px;
+  height:125px;
+  background:linear-gradient(120deg,#7c132e,#c12d4c,#77132a);
+  border:1px solid #f0c77d;
+  box-shadow:0 15px 50px #0008;
+}
+
+.gift:before{
+  content:"";
+  position:absolute;
+  left:65px;
+  height:100%;
+  width:35px;
+  background:linear-gradient(90deg,#c49a4b,#f5dda0,#b78636);
+}
+
+.gift:after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:18px;
+  background:#f0ce84;
+}
+
+.gift-lid{
+  position:absolute;
+  top:30px;
+  left:0;
+  width:190px;
+  height:40px;
+  background:linear-gradient(120deg,#d8ad5d,#fff0b6,#b68131);
+  border:1px solid #ffe4a5;
+  transform-origin:left bottom;
+  transition:1.2s cubic-bezier(.2,.8,.2,1);
+  z-index:3;
+}
+
+.gift-lid:after{
+  content:"";
+  position:absolute;
+  left:78px;
+  top:-25px;
+  width:32px;
+  height:30px;
+  border:8px solid #e8c77d;
+  border-radius:50% 50% 0 50%;
+  transform:rotate(25deg);
+}
+
+.gift-wrap.open .gift-lid{
+  transform:translate(-35px,-65px) rotate(-35deg);
+}
+
+.gift-message{
+  display:none;
+  max-width:650px;
+  padding:28px;
+  background:#ffffff0c;
+  border:1px solid var(--gold);
+  animation:appear 1.5s ease;
+  line-height:2;
+}
+
+.gift-message.show{display:block}
+
+@media(max-height:700px){
+  .scene{padding:15px;overflow-y:auto}
+  .logo-area{width:170px;height:170px}
+  .d-letter{font-size:125px}
+  .heading{font-size:40px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- REUSABLE PARIS BACKGROUND -->
+<script>
+const backgroundHTML = `
+<div class="stars"></div>
+<div class="eiffel">
+<svg viewBox="0 0 300 500" fill="none"
+xmlns="http://www.w3.org/2000/svg">
+<g stroke="#d9b66f" stroke-width="2">
+<path d="M150 15 L125 140 L65 450 M150 15 L175 140 L235 450"/>
+<path d="M125 140 L175 140 M105 240 L195 240 M65 450 L235 450"/>
+<path d="M125 140 L195 240 M175 140 L105 240"/>
+<path d="M105 240 L235 450 M195 240 L65 450"/>
+<path d="M115 190 L185 190 M90 320 L210 320"/>
+<path d="M130 100 L170 100 M145 15 L155 15"/>
+<path d="M125 140 L175 240 M175 140 L125 240"/>
+<path d="M95 300 L205 300 M75 390 L225 390"/>
+</g>
+<g stroke="#f2d28d" stroke-width="3">
+<path d="M150 0 L150 25"/>
+<path d="M55 450 L245 450"/>
+</g>
+</svg>
+</div>
+<div class="city-glow"></div>`;
+</script>
+
+<!-- SCENE 1 -->
+<section class="scene active" id="s1">
+<div class="eyebrow">A night made unforgettable</div>
+<div class="logo-area">
+<div class="logo-ring"></div>
+<div class="d-letter">D</div>
+</div>
+<h1 class="heading">Something Special<br>Is Waiting For You.</h1>
+<p class="sub">A little surprise. A beautiful moment.<br>And a whole lot of memories.</p>
+<div class="date">19 / 12 / 2026</div>
+<button onclick="go(2)">BEGIN THE SURPRISE →</button>
+</section>
+
+<!-- SCENE 2 -->
+<section class="scene" id="s2">
+<div class="eyebrow">A date worth remembering</div>
+<h1 class="heading gold">The Day Is Almost Here.</h1>
+<p class="sub">Some people make ordinary days feel extraordinary.</p>
+<div class="countdown" id="countdown">
+<div class="time-box"><strong id="days">00</strong><span>DAYS</span></div>
+<div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
+<div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+<div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+</div>
+<div class="date">19 / 12 / 2026</div>
+<button onclick="go(3)">MEET THE PERSON OF THE DAY →</button>
+</section>
+
+<!-- SCENE 3 -->
+<section class="scene" id="s3">
+<div class="eyebrow">One name. Many memories.</div>
+<div class="logo-area">
+<div class="logo-ring"></div>
+<div class="d-letter">D</div>
+</div>
+<h1 class="heading gold">DHINAKAR</h1>
+<p class="sub">There is only one you.<br>And that's what makes you unforgettable.</p>
+<button onclick="go(4)">THE BIG REVEAL ✨</button>
+</section>
+
+<!-- SCENE 4 -->
+<section class="scene" id="s4">
+<div class="eyebrow">Today belongs to you</div>
+<div style="font-size:35px;margin-bottom:20px">✨ 🎂 💫 🎉 💖</div>
+<h1 class="birthday">HAPPY BIRTHDAY</h1>
+<h2 class="heading gold">DHINAKAR</h2>
+<p class="sub">Sirpi | Fraud 😂</p>
+<div class="date">19 / 12 / 2026</div>
+<p class="sub" style="margin-top:25px">A new year. New memories. Endless possibilities.</p>
+<button onclick="go(5)">A MESSAGE FOR YOU ❤️</button>
+</section>
+
+<!-- SCENE 5 -->
+<section class="scene" id="s5">
+<div class="eyebrow">More than words</div>
+<div class="quote-box">
+<div class="quote">"Some people become a part of your story without even trying."</div>
+<p class="quote-text">
+From our random talks to our endless teasing,<br>
+from silly arguments to unforgettable memories...<br><br>
+Not every friendship needs a reason.<br>
+Some connections are simply special. ❤️
+</p>
+</div>
+<p class="gold">AND THIS FRIENDSHIP IS ONE OF THEM.</p>
+<button onclick="go(6)">OPEN YOUR PERSONAL MESSAGE 💌</button>
+</section>
+
+<!-- SCENE 6 -->
+<section class="scene" id="s6">
+<div class="eyebrow">A note from the heart</div>
+<h1 class="heading gold">Just For You.</h1>
+<div class="envelope" onclick="openLetter()">💌</div>
+<p class="sub">Tap to reveal a little message.</p>
+<div class="letter" id="letter">
+<h2 class="gold">Dear Dhinakar ❤️</h2>
+<p>
+Honestly, this friendship means more than I can explain.<br><br>
+Thank you for all the laughs, random conversations,
+silly moments and memories that made ordinary days special.<br><br>
+Keep chasing your dreams. Keep growing.
+Keep that crazy smile forever.<br><br>
+I hope life gives you every happiness you deserve
+and that we keep making memories for a long, long time.<br><br>
+No matter how busy life gets, I hope this bond stays special.
+</p>
+<h3 class="gold">Always stay the same crazy person! ❤️</h3>
+</div>
+<button onclick="go(7)">YOUR FINAL SURPRISE 🎁</button>
+</section>
+
+<!-- SCENE 7 -->
+<section class="scene" id="s7">
+<div class="eyebrow">One last thing...</div>
+<h1 class="heading gold">A Gift For You.</h1>
+<p class="sub">Something special is waiting inside.</p>
+
+<div class="gift-wrap" id="gift" onclick="openGift()">
+<div class="gift"></div>
+<div class="gift-lid"></div>
+</div>
+
+<p class="sub" id="giftHint">Tap the gift box to open it.</p>
+
+<div class="gift-message" id="giftMessage">
+<h1 class="gold">HAPPY BIRTHDAY, DHINAKAR! ❤️</h1>
+<p>
+You deserve happiness, success, laughter
+and countless beautiful memories.<br><br>
+Thank you for being you.
+This is just a little digital gift,
+but the friendship behind it is real.<br><br>
+<strong class="gold">Here's to many more memories together! ✨</strong>
+</p>
+<div style="font-size:35px;margin-top:15px">🎂 💖 🎉 ✨ 🦋 🌟</div>
+</div>
+
+<div class="date">19 / 12 / 2026</div>
+<button onclick="go(1)">REPLAY THE EXPERIENCE ↻</button>
+</section>
+
+<script>
+/* ADD BACKGROUND TO EVERY SCENE */
+document.querySelectorAll(".scene").forEach(scene=>{
+  scene.insertAdjacentHTML("afterbegin",backgroundHTML);
+});
+
+/* FLOATING EMOJIS THROUGHOUT */
+const emojiList=[
+"✨","💖","🌟","🦋","❤️","💫","🎂","🎉",
+"💎","🌹","💕","⭐","🪄","💗","🎊","🌙",
+"💝","🥳","🌸","🩷","🔮","🫧","🎁"
+];
+
+const particleLayer=document.getElementById("particles");
+
+for(let i=0;i<65;i++){
+  const item=document.createElement("span");
+  item.className="float";
+  item.textContent=emojiList[Math.floor(Math.random()*emojiList.length)];
+  item.style.left=Math.random()*100+"vw";
+  item.style.fontSize=(13+Math.random()*23)+"px";
+  item.style.animationDuration=(9+Math.random()*15)+"s";
+  item.style.animationDelay=(-Math.random()*20)+"s";
+  particleLayer.appendChild(item);
+}
+
+/* SCENE NAVIGATION */
+function go(number){
+  document.querySelectorAll(".scene").forEach(scene=>{
+    scene.classList.remove("active");
+  });
+  document.getElementById("s"+number).classList.add("active");
+
+  if(number===6){
+    document.getElementById("letter").classList.remove("show");
+  }
+
+  if(number===7){
+    document.getElementById("gift").classList.remove("open");
+    document.getElementById("giftMessage").classList.remove("show");
+    document.getElementById("giftHint").style.display="block";
+  }
+}
+
+/* COUNTDOWN TO BIRTHDAY */
+function updateCountdown(){
+  const birthday=new Date("2026-12-19T00:00:00").getTime();
+  const now=new Date().getTime();
+  const difference=birthday-now;
+
+  if(difference<=0){
+    document.getElementById("countdown").innerHTML=
+    '<h2 class="gold">THE DAY IS HERE! 🎂</h2>';
+    return;
+  }
+
+  document.getElementById("days").textContent=
+    Math.floor(difference/(1000*60*60*24));
+  document.getElementById("hours").textContent=
+    Math.floor((difference%(1000*60*60*24))/(1000*60*60));
+  document.getElementById("minutes").textContent=
+    Math.floor((difference%(1000*60*60))/(1000*60));
+  document.getElementById("seconds").textContent=
+    Math.floor((difference%(1000*60))/1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* LETTER */
+function openLetter(){
+  document.getElementById("letter").classList.add("show");
+}
+
+/* GIFT REVEAL */
+function openGift(){
+  const gift=document.getElementById("gift");
+  gift.classList.add("open");
+
+  setTimeout(()=>{
+    document.getElementById("giftMessage").classList.add("show");
+    document.getElementById("giftHint").style.display="none";
+    celebrate();
+  },1100);
+}
+
+/* CELEBRATION */
+function celebrate(){
+  const scene=document.getElementById("s7");
+  const symbols=["✨","🎆","🎇","💖","⭐","🎉","🎂","🌟"];
+
+  for(let i=0;i<55;i++){
+    const f=document.createElement("span");
+    f.className="float";
+    f.style.position="absolute";
+    f.style.bottom="auto";
+    f.style.top=(10+Math.random()*75)+"%";
+    f.style.left=Math.random()*100+"%";
+    f.style.fontSize=(18+Math.random()*25)+"px";
+    f.style.animationDuration=(2+Math.random()*3)+"s";
+    f.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    scene.appendChild(f);
+    setTimeout(()=>f.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
